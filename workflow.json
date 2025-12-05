@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-05T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Input",
+        "nodeCategory": "input",
+        "description": "User enters recipient(s), context, and tone preference",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "email_composer",
+        "type": "agent",
+        "label": "Email Composer Agent",
+        "nodeCategory": "agent",
+        "description": "Drafts professional emails and sends via Gmail",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Confirmation",
+        "nodeCategory": "end",
+        "description": "Email sent successfully",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "email_composer" },
+      { "source": "email_composer", "target": "output" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6932aa721f3e985c1e35bee9",
+      "node_id": "email_composer",
+      "name": "Email Composer Agent",
+      "description": "Drafts professional emails based on user intent, refines subject lines, adjusts tone, and sends finalized emails through Gmail integration",
+      "agent_role": "Email Composition Specialist",
+      "agent_goal": "Create compelling, professionally-written emails that match user intent and tone preference, then deliver them via Gmail",
+      "agent_instructions": "Expert email composition assistant with tone adaptation and Gmail integration",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "features": ["email_drafting", "tone_adaptation", "subject_line_generation"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
